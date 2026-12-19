@@ -15,33 +15,49 @@
         };
     };
 
+    macros {
+        parens_in: parens_in {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+
+            wait-ms = <30>;
+            tap-ms = <30>;
+
+            bindings = <
+                &kp LPAR
+                &kp RPAR
+                &kp LEFT_ARROW
+            >;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         layer_0 {
             bindings = <
-&kp TAB    &kp Q       &kp W             &kp E     &kp R             &kp T  &kp Y              &kp U      &kp I  &kp O           &kp P           &kp BSPC
-&mo 5      &kp A       &kp S             &kp D     &kp F             &kp G  &kp H              &kp J      &kp K  &kp L           &kp MINUS       &kp ENTER
-&kp LSHFT  &kp Z       &kp X             &kp C     &kp V             &kp B  &kp DOUBLE_QUOTES  &kp AT     &kp N  &kp M           &kp COMMA       &kp DOT          &kp UP_ARROW  &mt RSHFT QUESTION
-&mo 2      &kp ESCAPE  &kp LEFT_CONTROL  &kp LALT  &kp LEFT_COMMAND  &mo 2  &kp SPACE          &kp SPACE  &mo 3  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW
+&kp TAB           &kp Q         &kp W         &kp E  &kp R  &kp T  &kp Y      &kp U      &kp I  &kp O    &kp P      &kp BSPC
+&kp CAPS          &kp A         &kp S         &kp D  &kp F  &kp G  &kp H      &kp J      &kp K  &kp L    &kp MINUS  &kp ENTER
+&kp LSHFT         &kp Z         &kp X         &kp C  &kp V  &kp B  &mkp LCLK  &mkp RCLK  &kp N  &kp M    &kp COMMA  &kp DOT    &kp SLASH  &kp F10
+&kp LEFT_CONTROL  &kp LEFT_WIN  &kp LEFT_ALT  &mo 5  &mo 2  &mo 1  &kp SPACE  &kp SPACE  &mo 4  &kp DEL  &kp F7     &kp F4
             >;
         };
 
         layer_1 {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans                &mkp LCLK  &mo 4             &mkp RCLK  &trans                 &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &kp RG(LEFT_BRACKET)  &mkp MB1   &mkp MB3          &mkp MB2   &kp RG(RIGHT_BRACKET)  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans                &trans     &kp LC(UP_ARROW)  &trans     &trans                 &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans                &trans     &trans            &trans     &trans                 &trans
+&trans  &none  &none           &kp UP_ARROW    &none            &none  &none               &none      &mkp MCLK            &none   &none             &trans
+&none   &none  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &none  &kp LA(LEFT_ARROW)  &mkp LCLK  &mkp RCLK            &mo 4   &none             &trans
+&none   &none  &none           &none           &none            &none  &trans              &trans     &kp LA(RIGHT_ARROW)  &none   &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &none  &trans
+&none   &none  &none           &none           &none            &none  &trans              &trans     &none                &trans  &trans            &trans
             >;
         };
 
         layer_2 {
             bindings = <
-&kp ESCAPE  &kp N1    &kp N2  &kp N3    &kp N4      &kp N5     &kp N6     &kp N7         &kp N8     &kp N9                &kp N0                 &kp DELETE
-&trans      &kp EXCL  &kp AT  &kp HASH  &kp DOLLAR  &kp PRCNT  &kp CARET  &kp AMPERSAND  &kp ASTRK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans
-&trans      &trans    &trans  &trans    &trans      &trans     &trans     &trans         &kp TILDE  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SLASH
-&trans      &trans    &trans  &trans    &trans      &trans     &trans     &trans         &trans     &trans                &trans                 &trans
+&kp ESCAPE  &kp F1     &kp F2     &kp F3     &kp F4     &kp N5     &kp LS(NUMBER_4)  &kp N7        &kp N8        &kp N9        &none          &kp DELETE
+&trans      &kp F6     &kp F7     &kp F8     &kp F9     &kp F10    &kp PERIOD        &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp LS(GRAVE)  &trans
+&trans      &kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp LC(B)  &trans            &trans        &kp NUMBER_0  &kp NUMBER_1  &kp NUMBER_2   &kp NUMBER_3  &kp SLASH  &trans
+&trans      &none      &none      &none      &none      &none      &trans            &trans        &none         &trans        &trans         &trans
             >;
         };
 
@@ -56,28 +72,19 @@
 
         layer_4 {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp SQT           &kp LS(SQT)   &kp LS(NUMBER_1)   &kp LS(NUMBER_6)  &none          &kp NON_US_BACKSLASH  &kp LS(MINUS)  &none             &none   &kp LS(NUMBER_5)  &trans
+&none   &kp LS(NUMBER_2)  &kp ASTERISK  &kp MINUS          &kp EQUAL         &kp LS(EQUAL)  &kp LS(NUMBER_3)      &none          &parens_in            &none   &none             &trans
+&none   &none             &none         &kp LS(SEMICOLON)  &none             &none          &trans                &trans         &kp LS(NUMBER_7)  &none   &none             &none   &none  &trans
+&none   &none             &none         &none              &none             &none          &trans                &trans         &none             &trans  &trans            &trans
             >;
         };
 
         layer_5 {
             bindings = <
-&kp ESC  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &kp F12
-&trans   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &zen_unlock
-&trans   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans   &trans  &trans
-&trans   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans
-            >;
-        };
-
-        layer_6 {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans        &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans
+&bt BT_SEL 0  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans
+&bt BT_SEL 1  &trans  &trans  &trans  &trans  &trans  &trans  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &trans  &trans
+&bt BT_SEL 2  &trans  &trans  &trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans  &trans
             >;
         };
     };
